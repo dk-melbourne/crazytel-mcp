@@ -40,6 +40,14 @@ CRAZYTEL_API_KEY=CT-Key-... uv run fastmcp run server.py:mcp
 4. Deploy. The server is served at `https://<name>.fastmcp.app/mcp`.
 5. Keep Horizon's access control on. Anyone who can reach this server can send SMS and buy numbers on the account.
 
+## Before making this repo public
+
+The repo's free GitHub plan does not allow branch protection on private repos. When the repo goes public, do these steps first:
+
+1. Turn on branch protection for `main`. Require a pull request with 1 approval, dismiss stale reviews, and block force pushes and deletions. Horizon deploys from `main` with the API key loaded, so only reviewed code should reach it.
+2. Run a secret scan over the full history: `gitleaks git . --no-banner`.
+3. Check that Horizon access control is on for the deployed server.
+
 ## Updating the API spec
 
 ```bash
