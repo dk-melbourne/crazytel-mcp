@@ -1,0 +1,11 @@
+# Extends gitleaks defaults. The two allowlisted values are example webhook secrets
+# published in Crazytel's own OpenAPI spec (crazytel_openapi.json), not real credentials.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Crazytel OpenAPI documentation examples"
+regexes = [
+  '''5b2c7e1d9a08f43b1c6d8e0a2f47b9c08e1d3a5f6b7c8d9e0a1b2c3d4e5f6a7b''',
+  '''a9f4e2c1b8d70653412ef9801bc3456789abcdef0123456789abcdef01234567''',
+]
