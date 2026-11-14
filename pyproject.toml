@@ -1,0 +1,6 @@
+[project]
+name = "crazytel-mcp"
+version = "0.1.0"
+description = "MCP server for the Crazytel API (Core account + SMS Center), hosted on Prefect Horizon"
+requires-python = ">=3.11"
+dependencies = ["fastmcp>=4.2,<5"]
