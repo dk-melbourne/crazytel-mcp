@@ -102,12 +102,16 @@ mcp = FastMCP.from_openapi(
     route_map_fn=_in_scope,
     mcp_component_fn=_annotate,
     mcp_names=_tool_names(spec),
+    # Live responses carry fields the spec doesn't declare (e.g. account_code), so strict
+    # output-schema validation rejects valid data.
+    validate_output=False,
     instructions=(
         "Crazytel (Australian VoIP/SMS carrier) account tools: balance, phone numbers (DIDs), "
         "SIP trunks, verified caller IDs, CDRs, and SMS Center (send/schedule/bulk SMS, "
         "conversations, contacts, contact lists, opt-outs, templates, stats). "
         "Phone numbers use E.164 without '+', e.g. 61412345678. Tools marked destructive send "
         "messages, spend account credit, or change/delete data - confirm with the user first. "
+        "SMS message-history tools default to the last 30 days; pass from/to for older messages. "
         "API rate limit is 60 requests/minute."
     ),
 )
