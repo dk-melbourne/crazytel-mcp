@@ -86,7 +86,7 @@ def _annotate(route, component):
 
 
 def _client() -> httpx2.AsyncClient:
-    api_key = os.environ.get("CRAZYTEL_API_KEY", "")
+    api_key = os.environ.get("CRAZYTEL_API_KEY", "").strip()  # pasted keys often carry a trailing newline
     return httpx2.AsyncClient(
         base_url=BASE_URL,
         headers={"x-crazytel-api-key": api_key},
